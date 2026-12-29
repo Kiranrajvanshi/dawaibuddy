@@ -723,11 +723,11 @@
     </div>
 
     <div class="dialog-body">
-      <form id="appRequestForm" aria-labelledby="requestDialogTitle" method="POST" action="https://formsubmit.co/kiranrajvanshi721@gmail.com">
-        <input type="hidden" name="_subject" value="DawaiBuddy App Link Request" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="text" name="_honey" tabindex="-1" aria-hidden="true" class="visually-hidden" />
+      <form id="appRequestForm" aria-labelledby="requestDialogTitle" method="POST" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="70912b1f-fe24-42e7-9f2a-4dc27511e6c3" />
+        <input type="hidden" name="from_name" value="DawaiBuddy Website" />
+        <input type="hidden" name="subject" value="DawaiBuddy App Link Request" />
+        <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" class="visually-hidden" />
 
         <div class="form-group">
           <label for="req-name">Your Name <span class="req-star" aria-hidden="true">*</span></label>
@@ -870,23 +870,26 @@
         statusBox.textContent = '';
 
         try {
-          const resp = await fetch('https://formsubmit.co/ajax/kiranrajvanshi721@gmail.com', {
+          const resp = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
             body: JSON.stringify({
+              access_key: '70912b1f-fe24-42e7-9f2a-4dc27511e6c3',
+              from_name: 'DawaiBuddy Website',
+              subject: 'DawaiBuddy App Link Request from ' + nameVal,
               name: nameVal,
               email: emailVal,
-              message: msgVal,
-              _subject: 'DawaiBuddy App Link Request from ' + nameVal,
-              _template: 'table',
-              _captcha: 'false'
+              message: msgVal
             })
           });
 
-          if (!resp.ok) throw new Error('Request failed');
+          const result = await resp.json().catch(() => ({}));
+          if (!resp.ok || !result.success) {
+            throw new Error(result.message || 'Request failed');
+          }
 
           statusBox.className = 'status-box is-success';
           statusBox.textContent = '✅ Request Sent! Kiran ko aapka message mil gaya hai — woh jaldi hi aapko email par DawaiBuddy ka link bhej dengi.';
